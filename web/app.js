@@ -123,6 +123,17 @@ const hatch = (() => {
 
 function S() { return view.width / scene.W; }
 
+// Label on a small paper tag so it stays readable over dark (frozen) colours.
+function tag(text, x, y, align) {
+  const w = ctx.measureText(text).width;
+  const left = align === 'center' ? x - w / 2 : x;
+  ctx.fillStyle = '#fbfaf6';
+  ctx.fillRect(left - 3, y - 11, w + 6, 15);
+  ctx.fillStyle = '#1d1d1b';
+  ctx.textAlign = 'left';
+  ctx.fillText(text, left, y);
+}
+
 function drawField() {
   const { nx, ny } = result;
   const T = result.frames[frameIdx].T;
@@ -209,12 +220,10 @@ function draw() {
     if (!result || dragging) { ctx.fillStyle = packsOn[i] ? '#dfe9f5' : '#ffffff'; ctx.fillRect(p.x * s, p.y * s, p.w * s, p.h * s); }
     ctx.strokeRect(p.x * s + 1, p.y * s + 1, p.w * s - 2, p.h * s - 2);
     ctx.setLineDash([]);
-    ctx.fillStyle = '#1d1d1b';
     ctx.font = '600 12px system-ui, sans-serif';
     const label = `Pack ${i + 1}` + (packsOn[i] ? '' : ' (tidak dipakai)');
-    const tx = p.x * s + 6, ty = p.y * s + 16;
-    if (p.w >= p.h) ctx.fillText(label, tx, ty);
-    else { ctx.save(); ctx.translate(p.x * s + 16, p.y * s + 8); ctx.rotate(Math.PI / 2); ctx.fillText(label, 0, 0); ctx.restore(); }
+    if (p.w >= p.h) tag(label, p.x * s + 6, p.y * s + 16, 'left');
+    else { ctx.save(); ctx.translate(p.x * s + 16, p.y * s + 8); ctx.rotate(Math.PI / 2); tag(label, 0, 0, 'left'); ctx.restore(); }
   });
   // vials
   for (const v of scene.vials) {
@@ -222,9 +231,8 @@ function draw() {
     if (!result || dragging) { ctx.fillStyle = '#fff'; ctx.fill(); }
     ctx.lineWidth = v.id === selected ? 3.5 : 2;
     ctx.strokeStyle = '#1d1d1b'; ctx.stroke();
-    ctx.fillStyle = '#1d1d1b'; ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(v.label, v.x * s, v.y * s + v.r * s + 13);
-    ctx.textAlign = 'left';
+    ctx.font = '600 11px system-ui, sans-serif';
+    tag(v.label, v.x * s, v.y * s + v.r * s + 14, 'center');
   }
   if (probe) {
     ctx.beginPath(); ctx.arc(probe.x * s, probe.y * s, 4, 0, Math.PI * 2);
