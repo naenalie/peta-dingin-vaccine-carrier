@@ -49,10 +49,15 @@ table.vials tr { cursor: pointer; }
 #chart { width: 100%; height: auto; margin-top: 12px; border: 1px solid var(--line); background: #fff; }
 .how { margin-top: 18px; font-size: 0.92rem; border-top: 1px solid var(--line); padding-top: 8px; }
 .how summary { cursor: pointer; font-weight: 600; }
-.mark { position: fixed; right: 12px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid var(--line); padding: 2px 8px 2px 4px; }
+/* Watermark sits after the content; it only floats in the corner when the page has a wide empty margin. */
+.mark { position: static; margin: 28px 0 0 auto; width: max-content; display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid var(--line); padding: 2px 8px 2px 4px; }
 .koala svg { display: block; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
-  .mark { position: static; margin: 28px auto 0; width: max-content; display: flex; }
+  .mark { margin: 28px auto 0; }
   body { padding-bottom: 20px; }
+}
+
+@media (min-width: 1460px) {
+  .mark { position: fixed; right: 12px; bottom: 10px; margin: 0; }
 }
