@@ -4,6 +4,8 @@
 
 Drag ice packs and vaccine vials around the inside of a vaccine carrier and watch, hour by hour, where the vials would sit below 0 °C. The heat flow is simulated in the browser. Ice packs melt and vials freeze with their latent heat. The air between them can be shown as a sharp, grid-free map rendered with the 2024 *Walk on Stars with Robin boundaries* Monte Carlo method.
 
+![Carrier two hours after packing with −25 °C ice packs: the hatched area is below −0.5 °C](docs/screenshot.png)
+
 > **Educational tool, not a medical device.** Numbers come from a 2D model that was calibrated against one published lab test series. Always follow your immunization programme's guidance and your carrier's instructions.
 
 ## Why
@@ -120,7 +122,7 @@ About 165,000 walks per second on one Node thread.
 - Wall thermal mass is ignored; only an overall U.
 - Supercooling is not modelled, so a vial "at −3 °C" is counted as at risk even if it might not nucleate.
 - Two parameters are fitted on the same lab series used for checking. Other carriers will need their own U.
-- Runs on the CPU in web workers, so speed depends on the device.
+- Runs on the CPU in web workers, so speed depends on the device. Checked in desktop Chromium at 1280 px and 500 px wide; not yet on a real phone.
 
 ## Run locally
 
