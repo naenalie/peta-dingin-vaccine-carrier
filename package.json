@@ -1,0 +1,15 @@
+{
+  "name": "peta-dingin-vaccine-carrier",
+  "version": "1.0.0",
+  "description": "Interactive freeze-risk map for vaccine carriers: finite-volume ice-melt simulation plus a Walk on Stars (Robin) air field, validated against PATH lab data.",
+  "type": "module",
+  "license": "MIT",
+  "author": "naenalie",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "bench": "node scripts/bench.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,10 @@
+{
+  "U": 0.7608,
+  "freezerFilm": 4.5,
+  "dx": 0.004,
+  "targets": [
+    "PATH −25 °C, centre vial, 47.3 h (fits U)",
+    "PATH partial freezing 2/4/6 h at −30 °C (fits freezer film h)"
+  ],
+  "date": "2026-12-13"
+}

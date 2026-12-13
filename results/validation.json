@@ -1,0 +1,223 @@
+{
+  "U": 0.760797119140625,
+  "freezerFilm": 4.5,
+  "freezerRmse": 3.2132253295024857,
+  "dx": 0.004,
+  "rows": [
+    {
+      "state": "beku25",
+      "measured": 47.3,
+      "sd": 0.9,
+      "simulated": 47.3,
+      "err": 0,
+      "calibrated": true,
+      "ms": 2721,
+      "corner": {
+        "id": "v2",
+        "label": "Sudut",
+        "minT": -18.811877042925946,
+        "hoursBelow0": 4.616444444445084,
+        "hoursAtOrBelowMinus05": 4.300000000000685,
+        "hours2to8": 3.1835555555670783,
+        "coldLifeH": 48.627040783754225,
+        "freezeRisk": true
+      },
+      "simulatedFittedFreezer": 47.3
+    },
+    {
+      "state": "beku10",
+      "measured": 42.9,
+      "sd": 1.2,
+      "simulated": 44.6,
+      "err": 1.7,
+      "calibrated": false,
+      "ms": 2598,
+      "corner": {
+        "id": "v2",
+        "label": "Sudut",
+        "minT": -3.0601216894341947,
+        "hoursBelow0": 1.9164444444445912,
+        "hoursAtOrBelowMinus05": 1.5333333333334107,
+        "hours2to8": 3.200444444455967,
+        "coldLifeH": 45.92223030199081,
+        "freezeRisk": true
+      },
+      "simulatedFittedFreezer": 44.6
+    },
+    {
+      "state": "parsial2",
+      "measured": 4.5,
+      "sd": 1.1,
+      "simulated": 9.37,
+      "err": 4.87,
+      "calibrated": false,
+      "ms": 711,
+      "corner": {
+        "id": "v2",
+        "label": "Sudut",
+        "minT": 0.9697213083068051,
+        "hoursBelow0": 0,
+        "hoursAtOrBelowMinus05": 0,
+        "hours2to8": 5.450222222217372,
+        "coldLifeH": 12.356745855549532,
+        "freezeRisk": false
+      },
+      "simulatedFittedFreezer": 3.01
+    },
+    {
+      "state": "parsial4",
+      "measured": 7.9,
+      "sd": 1.3,
+      "simulated": 26.7,
+      "err": 18.8,
+      "calibrated": false,
+      "ms": 1774,
+      "corner": {
+        "id": "v2",
+        "label": "Sudut",
+        "minT": 0.8596389449680714,
+        "hoursBelow0": 0,
+        "hoursAtOrBelowMinus05": 0,
+        "hours2to8": 7.266666666692741,
+        "coldLifeH": 30.336931869899573,
+        "freezeRisk": false
+      },
+      "simulatedFittedFreezer": 11.68
+    },
+    {
+      "state": "parsial6",
+      "measured": 25.3,
+      "sd": 2,
+      "simulated": 45.05,
+      "err": 19.75,
+      "calibrated": false,
+      "ms": 2681,
+      "corner": {
+        "id": "v2",
+        "label": "Sudut",
+        "minT": -6.339849410627031,
+        "hoursBelow0": 2.3995555555558123,
+        "hoursAtOrBelowMinus05": 2.0831111111112994,
+        "hours2to8": 3.20044444445596,
+        "coldLifeH": 46.38894336612615,
+        "freezeRisk": true
+      },
+      "simulatedFittedFreezer": 21.5
+    },
+    {
+      "state": "dingin5",
+      "measured": 0.2,
+      "sd": 0.1,
+      "simulated": 0.35,
+      "err": 0.15,
+      "calibrated": false,
+      "ms": 148,
+      "corner": {
+        "id": "v2",
+        "label": "Sudut",
+        "minT": 5.979077081155635,
+        "hoursBelow0": 0,
+        "hoursAtOrBelowMinus05": 0,
+        "hours2to8": 1.4333333333333549,
+        "coldLifeH": 2.6644278662411707,
+        "freezeRisk": false
+      },
+      "simulatedFittedFreezer": 0.35
+    }
+  ],
+  "sens": [
+    {
+      "freezerFilm": 4,
+      "state": "parsial2",
+      "simulated": 2,
+      "measured": 4.5,
+      "iceFraction": 0.011
+    },
+    {
+      "freezerFilm": 4,
+      "state": "parsial4",
+      "simulated": 9.77,
+      "measured": 7.9,
+      "iceFraction": 0.234
+    },
+    {
+      "freezerFilm": 4,
+      "state": "parsial6",
+      "simulated": 18.2,
+      "measured": 25.3,
+      "iceFraction": 0.466
+    },
+    {
+      "freezerFilm": 4.5,
+      "state": "parsial2",
+      "simulated": 3.01,
+      "measured": 4.5,
+      "iceFraction": 0.03
+    },
+    {
+      "freezerFilm": 4.5,
+      "state": "parsial4",
+      "simulated": 11.68,
+      "measured": 7.9,
+      "iceFraction": 0.291
+    },
+    {
+      "freezerFilm": 4.5,
+      "state": "parsial6",
+      "simulated": 21.5,
+      "measured": 25.3,
+      "iceFraction": 0.551
+    },
+    {
+      "freezerFilm": 8,
+      "state": "parsial2",
+      "simulated": 9.37,
+      "measured": 4.5,
+      "iceFraction": 0.226
+    },
+    {
+      "freezerFilm": 8,
+      "state": "parsial4",
+      "simulated": 26.7,
+      "measured": 7.9,
+      "iceFraction": 0.676
+    },
+    {
+      "freezerFilm": 8,
+      "state": "parsial6",
+      "simulated": 45.05,
+      "measured": 25.3,
+      "iceFraction": 1
+    }
+  ],
+  "pos": [
+    {
+      "state": "beku25",
+      "vial": "Tengah",
+      "minT": -3.7,
+      "hoursBelow0": 2.65,
+      "freezeRisk": true
+    },
+    {
+      "state": "beku25",
+      "vial": "Sudut",
+      "minT": -18.81,
+      "hoursBelow0": 4.62,
+      "freezeRisk": true
+    },
+    {
+      "state": "beku10",
+      "vial": "Tengah",
+      "minT": 1.61,
+      "hoursBelow0": 0,
+      "freezeRisk": false
+    },
+    {
+      "state": "beku10",
+      "vial": "Sudut",
+      "minT": -3.06,
+      "hoursBelow0": 1.92,
+      "freezeRisk": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Dingin Vaccine Carrier</title>
+<meta name="description" content="Atur vial dan cool pack di vaccine carrier, lalu lihat bagian mana yang terlalu dingin dan bisa membekukan vaksin.">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Peta Dingin Vaccine Carrier</h1>
+  <p class="lede">Susun vial dan cool pack, lalu lihat suhu di dalam carrier jam demi jam. Area bergaris biru terlalu dingin: vaksin yang peka beku bisa rusak di sana.</p>
+  <p class="note"><strong>Alat belajar, bukan alat medis.</strong> Angka di sini hasil simulasi dua dimensi yang dicocokkan dengan uji laboratorium PATH (2019). Tetap ikuti pedoman program imunisasi dan petunjuk carrier yang kamu pakai.</p>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Tampak atas carrier">
+    <div class="canvas-wrap">
+      <canvas id="view" width="560" height="560" aria-label="Peta suhu tampak atas"></canvas>
+      <div id="busy" class="busy" hidden>Menghitung…</div>
+    </div>
+    <div class="timebar">
+      <button id="play" type="button">Putar</button>
+      <input id="time" type="range" min="0" max="0" step="1" value="0" aria-label="Waktu">
+      <output id="timeLabel">Jam ke-0</output>
+    </div>
+    <div class="legend" id="legend" aria-label="Keterangan warna"></div>
+    <p class="hint">Geser vial (lingkaran) dan cool pack (persegi panjang) dengan mouse atau jari. Ketuk udara untuk mengukur suhu di titik itu.</p>
+  </section>
+
+  <section class="panel" aria-label="Pengaturan dan hasil">
+    <h2>Isi carrier</h2>
+    <label class="row">Kondisi semua cool pack
+      <select id="allPacks"></select>
+    </label>
+    <div id="packList" class="packs"></div>
+    <label class="row">Suhu ruangan di luar carrier
+      <select id="ambient">
+        <option value="43">43 °C (suhu uji PATH)</option>
+        <option value="32">32 °C (siang di daerah tropis)</option>
+        <option value="25">25 °C (ruangan ber-AC)</option>
+      </select>
+    </label>
+    <label class="row">Suhu vial saat dimasukkan
+      <select id="vialStart">
+        <option value="7">7 °C</option>
+        <option value="5">5 °C</option>
+        <option value="3">3 °C</option>
+      </select>
+    </label>
+    <div class="buttons">
+      <button id="addVial" type="button">+ Vial</button>
+      <button id="delVial" type="button" disabled>Hapus vial terpilih</button>
+      <button id="reset" type="button">Susunan awal</button>
+    </div>
+    <label class="check"><input id="fine" type="checkbox"> Grid halus 4 mm (lebih lambat)</label>
+    <label class="check"><input id="wos" type="checkbox"> Peta udara tajam (Walk on Stars)</label>
+    <p id="wosInfo" class="small" hidden></p>
+
+    <h2>Hasil</h2>
+    <p id="summary" class="summary">Menunggu simulasi…</p>
+    <table class="vials">
+      <thead><tr><th>Vial</th><th>Terendah</th><th>Di bawah 0 °C</th><th>&gt;10 °C setelah</th><th>Status</th></tr></thead>
+      <tbody id="vialRows"></tbody>
+    </table>
+    <canvas id="chart" width="520" height="220" aria-label="Grafik suhu vial"></canvas>
+    <p id="probe" class="small"></p>
+
+    <details class="how">
+      <summary>Cara kerjanya</summary>
+      <p>Carrier dipotong jadi irisan tampak atas setinggi cool pack. Panas dihitung dengan metode volume hingga berbasis entalpi, jadi es yang mencair dan vial yang membeku ikut terhitung. Dinding carrier melepas dan menerima panas sesuai satu nilai U yang dicocokkan dengan uji PATH pada cool pack −25 °C.</p>
+      <p>Udara di sela-sela benda hampir tidak menyimpan panas, jadi suhunya mengikuti permukaan vial dan cool pack. Kalau pilihan "Peta udara tajam" dinyalakan, suhu udara dihitung per piksel dengan Walk on Stars yang mendukung dinding Robin (Miller dkk., SIGGRAPH 2024), tanpa grid.</p>
+      <p>Uji PATH: cool pack yang beku penuh di −25 °C menjaga vial di bawah 10 °C selama 47,3 jam; model ini 47,3 jam (dicocokkan). Untuk −10 °C, hasil uji 42,9 jam dan model 44,6 jam. Air dingin +5 °C: uji 0,2 jam, model 0,3 jam.</p>
+      <p><a href="https://github.com/naenalie/peta-dingin-vaccine-carrier">Kode, data validasi, dan sumber di GitHub</a></p>
+    </details>
+  </section>
+</main>
+
+<a class="mark" href="https://github.com/naenalie" aria-label="naenalie di GitHub"><span class="koala" id="koala"></span>naenalie</a>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>

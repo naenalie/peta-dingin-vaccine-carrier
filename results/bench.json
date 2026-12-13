@@ -1,0 +1,57 @@
+{
+  "node": "v22.23.5",
+  "date": "2026-12-13",
+  "fv": [
+    {
+      "dxMm": 5,
+      "cells": 1600,
+      "dtS": 2.5,
+      "simHours": 50.8,
+      "runtimeMs": 1243,
+      "centreColdLifeH": 47.35
+    },
+    {
+      "dxMm": 4,
+      "cells": 2500,
+      "dtS": 1.6,
+      "simHours": 48.6,
+      "runtimeMs": 2768,
+      "centreColdLifeH": 47.29
+    },
+    {
+      "dxMm": 3,
+      "cells": 4489,
+      "dtS": 0.9,
+      "simHours": 50.8,
+      "runtimeMs": 8986,
+      "centreColdLifeH": 47.27
+    }
+  ],
+  "wos": [
+    {
+      "walksPerPoint": 16,
+      "points": 36,
+      "rmseC": 0.799,
+      "msPerPoint": 0.35
+    },
+    {
+      "walksPerPoint": 64,
+      "points": 36,
+      "rmseC": 0.253,
+      "msPerPoint": 0.83
+    },
+    {
+      "walksPerPoint": 256,
+      "points": 36,
+      "rmseC": 0.186,
+      "msPerPoint": 2.49
+    },
+    {
+      "walksPerPoint": 1024,
+      "points": 36,
+      "rmseC": 0.08,
+      "msPerPoint": 7.88
+    }
+  ],
+  "walksPerSecond": 164784
+}
